@@ -2,7 +2,7 @@
 
 A Python and PostgreSQL data warehouse that tracks Saudia aircraft with live OpenSky data: which planes are in the air, which have landed, what they flew before, and which maintenance is due.
 
-![Data architecture](docs/architecture.png)
+
 
 > This is an independent project. It is not made or approved by Saudia. **All maintenance records are simulated.**
 
