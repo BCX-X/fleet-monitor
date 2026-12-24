@@ -4,7 +4,6 @@ A Python and PostgreSQL data warehouse that tracks Saudia aircraft with live Ope
 
 
 
-> This is an independent project. It is not made or approved by Saudia. **All maintenance records are simulated.**
 
 ## How it works
 
