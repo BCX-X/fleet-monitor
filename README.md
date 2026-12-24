@@ -1,7 +1,6 @@
-# fleet-monitor
-# Saudia fleet monitor
+# Fleet monitor
 
-A data warehouse and dashboard that track Saudia aircraft with live OpenSky data: which planes are in the air, which have landed, what they flew before, and which maintenance is due.
+A Python and PostgreSQL data warehouse that tracks Saudia aircraft with live OpenSky data: which planes are in the air, which have landed, what they flew before, and which maintenance is due.
 
 ![Data architecture](docs/architecture.png)
 
@@ -12,11 +11,10 @@ A data warehouse and dashboard that track Saudia aircraft with live OpenSky data
 1. `final.py` asks OpenSky for live positions and saves the Saudia planes in **bronze**.
 2. `silver.load_silver()` removes repeated rows, converts units and fills missing callsigns.
 3. **Gold** views work out each plane's status, flights and maintenance alerts.
-4. A website and Power BI show the results.
 
 ## Built with
 
-Python, PostgreSQL, Flask, Leaflet, Power BI
+Python and PostgreSQL
 
 ## Set up
 
@@ -39,14 +37,30 @@ You need Python 3.10 or newer, Git and PostgreSQL.
 
 ## Run
 
-Double-click `start.bat`, or use two terminals:
-
 ```
 python final.py
-python website.py
 ```
 
-Then open http://localhost:5000.
+It keeps running and refreshes silver after every check. Press Ctrl+C to stop.
+
+See the newest planes:
+
+```sql
+SELECT current_flight, status, from_airport, to_airport, landed_at, previous_flight, last_seen_at
+FROM gold.aircraft_status
+ORDER BY last_seen_at DESC
+LIMIT 20;
+```
+
+## Files
+
+| File | What it does |
+|---|---|
+| `final.py` | Collects live positions from OpenSky |
+| `sql/01_bronze.sql` | Raw tables and the CSV load |
+| `sql/02_silver.sql` | Clean tables and the full silver load |
+| `sql/03_gold.sql` | Views with status, flights and maintenance |
+| `data/` | The two CSV files |
 
 ## Gold views
 
@@ -57,7 +71,7 @@ Then open http://localhost:5000.
 | `gold.maintenance_due` | One inspection |
 | `gold.daily_summary` | One day |
 
-In Power BI, connect `aircraft_status` to `flights` and `maintenance_due` by `icao24` (one to many).
+`aircraft_status` joins to `flights` and `maintenance_due` by `icao24` (one to many).
 
 ## Limits
 
